@@ -375,17 +375,16 @@ sequenceDiagram
 - [x] 11. **Модели** — SocialProfile, Follower, Subscription + ассоциации → `has_many` / `belongs_to`
 - [x] 12. **Спеки моделей** — spec/models/social_profile_spec.rb и др. → Валидации, ассоциации покрыты
 - [x] 13. **Insteon** — config/initializers/insteon.rb, ROCKET_API_KEY, RAPID_API_KEY → `Insteon.user_info`, `Insteon.followings` работают
-- [ ] 14. **SocialProfileService** — Instagram::SocialProfileService#sync — user_info → SocialProfile upsert → Сервис + спек
-- [ ] 15. **SubscriptionsService** — Instagram::SocialProfile::SubscriptionsService#sync_page — followings → Follower + Subscription upsert → Сервис + спек
-- [ ] 16. **SyncSocialAccountJob** — Вызвать SocialProfileService, поставить SyncSubscriptionsJob → Джоба + спек
-- [ ] 17. **SyncSubscriptionsJob** — Вызвать SubscriptionsService#sync_page, при has_more — perform_async → Джоба + спек
-- [ ] 18. **Cron** — sidekiq-scheduler: периодически SyncSocialAccountJob для списка username → Синк запускается по расписанию
-- [ ] 19. **Docker** — Dockerfile, entrypoints/docker-entrypoint.sh (api, sidekiq) → `docker-compose up`
-- [ ] 20. **CI/CD** — ci-tests.yml, cd-build.yml → Push → тесты, build образа
-- [ ] 21. **PGSearch** — SocialProfile.pg_search_scope → Поиск по username, full_name
-- [ ] 22. **API bloggers** — GET /api/v1/bloggers?q=...&platform=instagram → Controller → Operation → Serializer
-- [ ] 23. **Спеки Insteon** — Мок или VCR в rails_helper → Интеграционные тесты
-- [ ] 24. **Деплой** — Healthcheck, образ в Yandex CR, деплой на stage → Контейнер поднят, Sidekiq обрабатывает джобы
+- [x] 14. **PGSearch + API bloggers** — SocialProfile.pg_search_scope, GET /api/v1/bloggers?q=...&platform=instagram → Controller → Operation → Serializer
+- [x] 15. **Docker** — Dockerfile, entrypoints/docker-entrypoint.sh (api, sidekiq) → `docker-compose up`
+- [x] 16. **CI** — ci-tests.yml → Push → тесты, RuboCop, brakeman
+- [ ] 17. **SocialProfileService** — Instagram::SocialProfileService#sync — user_info → SocialProfile upsert → Сервис + спек
+- [ ] 18. **SubscriptionsService** — Instagram::SocialProfile::SubscriptionsService#sync_page — followings → Follower + Subscription upsert → Сервис + спек
+- [ ] 19. **SyncSocialAccountJob** — Вызвать SocialProfileService, поставить SyncSubscriptionsJob → Джоба + спек
+- [ ] 20. **SyncSubscriptionsJob** — Вызвать SubscriptionsService#sync_page, при has_more — perform_async → Джоба + спек
+- [ ] 21. **Cron** — sidekiq-scheduler: периодически SyncSocialAccountJob для списка username → Синк запускается по расписанию
+- [ ] 22. **Спеки Insteon** — Мок или VCR в rails_helper → Интеграционные тесты
+- [ ] 23. **Build + Deploy** — cd-build.yml, cd-deploy-stage, healthcheck → образ в Yandex CR, контейнер на stage
 
 ---
 
